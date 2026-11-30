@@ -291,6 +291,8 @@ section[id]{scroll-margin-top:72px}
 .hsteps li::before{content:counter(s);position:absolute;left:0;top:10px;font:700 24px Cinzel,serif;color:#d02a3b}
 .hsteps b{display:block;font:700 17px 'Playfair Display',serif;color:#F2EEE6}
 .hsteps .url{display:inline-block;margin-top:6px;font:600 15px 'IBM Plex Mono',monospace;background:#F2EEE6;color:#141414;padding:4px 8px}
+.hsend{display:flex;align-items:center;justify-content:center;gap:10px;width:100%;margin:0 0 12px;padding:13px;border:1px solid #4a3d30;background:none;color:#F2EEE6;font:700 12px Cinzel,serif;letter-spacing:.2em;text-transform:uppercase;cursor:pointer}
+.hsend svg{width:17px;height:17px;stroke:#F2EEE6;fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
 .hback{display:block;margin:12px auto 0;background:none;border:0;color:#a08c72;font:400 15px 'Playfair Display',serif;text-decoration:underline;cursor:pointer}
 </style></head><body>
 <nav class="nav"><a class="mono" href="#top" aria-label="Red Thread, back to top"><img src="favicon.svg" alt="Red Thread"></a>
@@ -346,7 +348,8 @@ section[id]{scroll-margin-top:72px}
     <button class="hopt on" data-mode="phones"><svg viewBox="0 0 24 24"><rect x="6" y="2" width="12" height="20" rx="2"/><path d="M11 18h2"/></svg><span><b>Phones only</b>The board, files and evidence all live on each phone. Play anywhere, no TV needed.</span></button>
     <a class="btn red hgo" id="hgo" href="#">START THE ROOM</a></div>
   <div class="hstep" id="hs2" hidden><div class="k">ON A TV</div><h3>Put the case on the big screen</h3>
-    <ol class="hsteps"><li><b>On the TV or laptop, go to</b><span class="url">playredthread.com</span></li><li><b>Choose <span id="hscase2">The Speckled Band</span></b>The TV shows a room code and a QR code.</li><li><b>Scan it with this phone</b>The first phone in runs the game. Friends scan the same code.</li></ol>
+    <ol class="hsteps"><li><b>On the TV or laptop, go to</b><span class="url" id="hsurl">playredthread.com/tv/speckled</span></li><li><b><span id="hscase2">The Speckled Band</span> opens, ready to play</b>The TV shows a room code and a QR code.</li><li><b>Scan it with this phone</b>The first phone in runs the game. Friends scan the same code.</li></ol>
+    <button class="hsend" id="hsend"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12M7 8l5-5 5 5"/><path d="M5 13v6a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-6"/></svg>Send this link</button>
     <button class="btn hok" data-x>GOT IT</button><button class="hback" id="hback">Back</button></div>
 </div></div>
 <footer><a class="fmono" href="#top" aria-label="Red Thread, back to top"><img src="favicon.svg" alt="Red Thread"></a>
@@ -427,11 +430,12 @@ const drawAll=()=>{drawFlow();drawStage();};drawAll();addEventListener('resize',
   const isPhone=()=>matchMedia('(pointer:coarse)').matches&&Math.min(innerWidth,innerHeight)<600;
   const s1=document.getElementById('hs1'),s2=document.getElementById('hs2'),go=document.getElementById('hgo');
   const pick=m=>{mode=m;sh.querySelectorAll('.hopt').forEach(b=>b.classList.toggle('on',b.dataset.mode===m));go.textContent=m==='tv'?'CONTINUE':'START THE ROOM';};
-  const open=(id,name)=>{cid=id;document.getElementById('hscase').textContent=name.toUpperCase();document.getElementById('hscase2').textContent=name;s1.hidden=false;s2.hidden=true;pick('phones');sh.hidden=false;document.body.style.overflow='hidden';};
+  const open=(id,name)=>{cid=id;document.getElementById('hscase').textContent=name.toUpperCase();document.getElementById('hscase2').textContent=name;document.getElementById('hsurl').textContent=location.host+'/tv/'+id;s1.hidden=false;s2.hidden=true;pick('phones');sh.hidden=false;document.body.style.overflow='hidden';};
   const close=()=>{sh.hidden=true;document.body.style.overflow='';};
   document.addEventListener('click',e=>{const a=e.target.closest('a[href*="tv/?case="]');if(!a||!isPhone())return;e.preventDefault();const id=new URL(a.href).searchParams.get('case');const c=(window.RT_CASES||[]).find(x=>x.id===id);open(id,c?c.n:'this case');});
   sh.addEventListener('click',e=>{if(e.target.closest('[data-x]')){close();return;}const o=e.target.closest('.hopt');if(o)pick(o.dataset.mode);});
   go.addEventListener('click',e=>{e.preventDefault();if(mode==='phones')location.href='play/?host='+encodeURIComponent(cid);else{s1.hidden=true;s2.hidden=false;}});
   document.getElementById('hback').addEventListener('click',()=>{s2.hidden=true;s1.hidden=false;});
+  document.getElementById('hsend').addEventListener('click',async()=>{const url=location.origin+'/tv/'+cid;try{if(navigator.share){await navigator.share({title:'Red Thread',text:'Open this on the TV',url});return;}await navigator.clipboard.writeText(url);document.getElementById('hsend').lastChild.textContent='Link copied';}catch(e){}});
   addEventListener('keydown',e=>{if(e.key==='Escape'&&!sh.hidden)close();});})();
 </script></body></html>

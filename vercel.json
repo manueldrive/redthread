@@ -1,0 +1,5 @@
+{
+  "redirects": [
+    { "source": "/tv/:case([a-z-]+)", "destination": "/tv/?case=:case&host", "permanent": false }
+  ]
+}
