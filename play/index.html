@@ -823,7 +823,7 @@ let timerId = null, toastId = null, tipId = null;
 /* ---------- renderers ---------- */
 function render() {
   pendingRender = false;
-  const f = {title, lobby, join, joined, brief, game, check, checkres, vote, reveal, tvboard, tventer}[S.screen];
+  const f = {title, lobby, join, joined, brief, game, check, checkres, vote, reveal, tvboard, tventer, tvwait}[S.screen];
   const ae = document.activeElement, keep = ae && ae.id && (ae.tagName === 'INPUT' || ae.tagName === 'TEXTAREA') ? {id:ae.id, v:ae.value, s:ae.selectionStart} : null;
   app.innerHTML = hostBar() + f() + overlays();
   if (keep) { const el = document.getElementById(keep.id); if (el) { el.value = keep.v; el.focus(); try { el.setSelectionRange(keep.s, keep.s); } catch (e) {} } }
@@ -1187,7 +1187,7 @@ async function tvHost(caseId) {
   if (S.tvSwitch && roomData && tvCode) { S.tvSwitch = false; S.tvEnd = false; await netUpdate('meta', {case:caseId || 'speckled'}); S.screen = 'tvboard'; render(); return; }
   let code = '';
   for (let i = 0; i < 6; i++) { const c = rid(4).toUpperCase().replace(/[0-9]/g, () => 'ABCDEFGHJKMNPQRSTUVWXYZ'[Math.floor(Math.random() * 23)]); if (!(await net.get('redthread/rooms/' + c + '/meta'))) { code = c; break; } }
-  if (!code) { S.tvMsg = 'Could not open a room. Try again.'; render(); return; }
+  if (!code) { S.tvMsg = 'Could not open a room. Try again.'; S.screen = 'tventer'; render(); return; }
   /* the TV owns the room but isn't a player: the first detective to join gets the host controls */
   S.tvMsg = ''; await net.set('redthread/rooms/' + code, {meta:{host:'', case:caseId || 'speckled', mode:'tv', tv:true, phase:'lobby', round:1, created:net.now()}});
   tvWatch(code);
@@ -1303,6 +1303,10 @@ function attFrame(now) {
     $('#tvlab').innerHTML = `<i></i>INSIDE THE CASE · <em>${ch[3]}</em>`; $('#tvcap').innerHTML = `<b>${ch[3]}</b>${M.caps[ch[2]] || ''}`; }
 }
 addEventListener('resize', attFit);
+/* going straight into a room: show the empty board instead of the case picker while it opens */
+function tvwait() {
+  return `<section class="tvc"><div class="tvframe"><div class="cork"><div class="clogo">${logo()}</div><div class="clabel"><span>OPENING THE CASE FILE</span></div></div></div><aside class="tvcside"></aside></section>`;
+}
 function tventer() {
   /* before hosting: the chosen case's setting fills the board and pushes in; a small inset shows how it plays */
   const n = CASES.length, k = Math.max(0, Math.min(n - 1, S.tvPick || 0)), c = CASES[k], M = c.slide;
@@ -1554,7 +1558,9 @@ async function boot() {
   if (net) watchConnection();
   if (TVMODE) { const qc = CASES.findIndex(c => c.id === TVQ.get('case')); if (qc >= 0) S.tvPick = qc;
     if (PREVIEW) { document.body.classList.add('tvmode', 'pv'); S.screen = 'tventer'; render(); requestAnimationFrame(attFrame); addEventListener('message', e => { const i = CASES.findIndex(c => c.id === (e.data && e.data.rtCase)); if (i >= 0) { S.tvPick = i; render(); $('#tvsc').dataset.fit = ''; } }); return; }
-    document.body.classList.add('tvmode'); setInterval(tick, 1000); S.screen = 'tventer'; render(); requestAnimationFrame(attFrame);
+    const direct = tvCode.length === 4 || (TVQ.has('host') && qc >= 0 && !CASES[qc].soon);
+    document.body.classList.add('tvmode'); setInterval(tick, 1000); S.screen = direct ? 'tvwait' : 'tventer'; render(); requestAnimationFrame(attFrame);
+    if (direct) setTimeout(() => { if (S.screen === 'tvwait') { S.screen = 'tventer'; render(); } }, 9000); /* never strand the TV on the waiting board */
     if (!window.qrcode) window.addEventListener('load', () => { if (S.screen === 'tvboard') render(); });
     app.addEventListener('click', e => { const t = e.target.closest('[data-a]'); if (!t) return; if (t.dataset.a === 'tvhost') tvHost(t.dataset.v); else if (t.dataset.a === 'tvpick') { S.tvHold = Date.now(); S.tvPick = +t.dataset.v; render(); } else if (t.dataset.a === 'tvcodeopen') { S.tvCodeOpen = true; render(); const i = $('#tvin'); if (i) i.focus(); } else if (t.dataset.a === 'tvcodeclose') { S.tvCodeOpen = false; S.tvMsg = ''; render(); } else if (t.dataset.a === 'tvother') { S.tvEnd = false; S.tvSwitch = false; if (tvOff) { tvOff(); tvOff = null; } roomData = null; tvCode = ''; S.tvMsg = ''; S.tvPick = 0; S.screen = 'tventer'; syncPresent(); render(); try { history.replaceState(null, '', '?board'); } catch (e) {} } else tvAction(t.dataset.a); });
     app.addEventListener('submit', e => { e.preventDefault(); const c = ($('#tvin').value || '').toUpperCase().replace(/[^A-Z]/g, ''); if (c.length === 4) tvWatch(c); });
