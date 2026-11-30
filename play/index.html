@@ -795,6 +795,8 @@ body.tvmode #present .pbtn{display:none}
 .phsh svg{width:13px;height:13px;stroke:#141414;fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
 .phadd{position:relative;z-index:1;align-self:flex-start;margin:12px 22px 0;padding:0;background:none;border:0;color:#a9a39a;font:400 15px 'Playfair Display',serif;text-decoration:underline;text-underline-offset:3px;cursor:pointer}
 .phct h1{font-size:clamp(30px,9vw,40px)}
+.ov.still,.ov.still *{animation:none!important}
+.ovgo{margin-top:10px;padding:12px 18px;border:1px solid #F2EEE6;background:none;color:#F2EEE6;font:700 12px Cinzel,serif;letter-spacing:.2em;text-transform:uppercase;cursor:pointer}
 .phaside{margin:14px 22px 0;font:400 14px/1.45 'Playfair Display',serif;color:#a9a39a}.phaside b{color:#F2EEE6}
 .phaside.ok{color:#7CE38B}
 .phstat{display:flex;align-items:center;gap:10px;margin:0 22px 14px;font:600 10px Cinzel,serif;letter-spacing:.28em;color:#d8c3a5}
@@ -1020,12 +1022,15 @@ function brief(inSheet) {
 }
 function game() {
   const nf = newCount(['doc']), ne = newCount(['ev', 'photo']);
+  S.boardSeen = S.boardSeen || new Set();
+  if (S.tab === 'board') S.pins.forEach(p => S.boardSeen.add(p.key));
+  const nb = S.tab === 'board' ? 0 : S.pins.filter(p => !S.boardSeen.has(p.key)).length;
   const tab = (k, label, ic, n) => `<button role="tab" aria-selected="${S.tab === k}" data-a="tab" data-v="${k}"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${ic}</svg>${label}${n ? `<span class="n">${n}</span>` : ''}</button>`;
   const mm = String(Math.floor(S.t / 60)), ss = String(S.t % 60).padStart(2, '0');
   return `<div class="top"><h2>Round ${S.round}</h2><span class="mono" style="font-size:11px;color:var(--mute)">${ROUNDS[S.round - 1].n.toUpperCase()}</span>
     <span class="timer ${S.t < 60 ? 'low' : ''}">${mm}:${ss}</span>${S.host === 'me' ? '<button class="skip" data-a="skip" title="Host only">SKIP ▸</button>' : ''}</div>
     ${S.tab === 'brief' ? `<section class="scr" style="padding:0;gap:0">${brief('tab')}</section>` : `<section class="scr" style="padding-top:14px">${{files, evidence, board, suspects}[S.tab]()}</section>`}
-    <nav class="tabs" role="tablist">${tab('brief', 'Briefing', '<rect x="4" y="3" width="16" height="18" rx="1"/><path d="M8 8h8M8 12h8M8 16h5"/>', 0)}${tab('files', 'Files', '<path d="M3 7h6l2 2h10v10H3z"/>', nf)}${tab('evidence', 'Evidence', '<circle cx="11" cy="11" r="6"/><path d="M20 20l-4-4"/>', ne)}${tab('suspects', 'Suspects', '<circle cx="12" cy="8" r="4"/><path d="M4 21c1-4 4-6 8-6s7 2 8 6"/>', 0)}${tab('board', 'Board', '<path d="M12 17v5"/><path d="M9 10.76a2 2 0 0 1-1.11 1.79l-1.78.9A2 2 0 0 0 5 15.24V16a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1v-.76a2 2 0 0 0-1.11-1.79l-1.78-.9A2 2 0 0 1 15 10.76V7a1 1 0 0 1 1-1 2 2 0 0 0 0-4H8a2 2 0 0 0 0 4 1 1 0 0 1 1 1z"/>', 0)}</nav>`;
+    <nav class="tabs" role="tablist">${tab('brief', 'Briefing', '<rect x="4" y="3" width="16" height="18" rx="1"/><path d="M8 8h8M8 12h8M8 16h5"/>', 0)}${tab('files', 'Files', '<path d="M3 7h6l2 2h10v10H3z"/>', nf)}${tab('evidence', 'Evidence', '<circle cx="11" cy="11" r="6"/><path d="M20 20l-4-4"/>', ne)}${tab('suspects', 'Suspects', '<circle cx="12" cy="8" r="4"/><path d="M4 21c1-4 4-6 8-6s7 2 8 6"/>', 0)}${tab('board', 'Board', '<path d="M12 17v5"/><path d="M9 10.76a2 2 0 0 1-1.11 1.79l-1.78.9A2 2 0 0 0 5 15.24V16a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1v-.76a2 2 0 0 0-1.11-1.79l-1.78-.9A2 2 0 0 1 15 10.76V7a1 1 0 0 1 1-1 2 2 0 0 0 0-4H8a2 2 0 0 0 0 4 1 1 0 0 1 1 1z"/>', nb)}</nav>`;
 }
 function readyBar() {
   const n = S.ready.size, last = S.round === 3;
@@ -1218,7 +1223,7 @@ function overlays() {
   if (!online && (S.code || TVMODE)) h += `<div class="netbar"><span class="spin"></span>Reconnecting… seat saved</div>`;
   if (S.toast) h += `<div class="toast"><span class="dot" style="background:${P_(S.toast.by).c}"></span><span>${S.toast.t}</span></div>`;
   if (S.sheet) h += `<div class="scrim" data-a="close"></div><div class="sheet" role="dialog">${S.sheet}</div>`;
-  if (S.ov) h += `<div class="ov">${S.ov}</div>`;
+  if (S.ov) { h += `<div class="ov${S.ovShown === S.ov ? ' still' : ''}">${S.ov}</div>`; S.ovShown = S.ov; } else S.ovShown = null; /* fade in once, not on every redraw */
   if (S.tv) h += tvView();
   return h;
 }
@@ -1575,7 +1580,7 @@ function applyRoom(d) {
   const round = m.round || 1;
   if (m.phase !== S.phase) {
     const was = S.phase; S.phase = m.phase;
-    if (m.phase === 'lobby') { S.screen = S.host === 'me' ? 'lobby' : 'joined'; S.vote = {who:null, how:'', why:''}; S.seen = new Set(); S.tab = 'files'; S.sheet = null; S.ov = null; if (S.screen === 'joined') startTips(); }
+    if (m.phase === 'lobby') { S.screen = S.host === 'me' ? 'lobby' : 'joined'; S.vote = {who:null, how:'', why:''}; S.seen = new Set(); S.boardSeen = new Set(); S.tab = 'files'; S.sheet = null; S.ov = null; if (S.screen === 'joined') startTips(); }
     else if (m.phase === 'brief') { S.screen = 'brief'; S.sheet = null; }
     else if (m.phase === 'game') { S.screen = 'game'; S.sheet = null; S.ov = null; lastRound = round;
       if (was === 'checkres') { const n = ITEMS.filter(i => i.r === round).length; S.ov = `<div class="kick" style="color:var(--red)">ROUND ${round} OF 3</div><h2 style="font:900 42px/1 'Playfair Display';margin:0;color:#F2EEE6">${ROUNDS[round - 1].n}</h2><p style="margin:0;font:400 16px 'Playfair Display';color:#BDB8AE">${n} new files unsealed</p><button class="cbtn" data-a="ovclose" style="max-width:260px;margin-top:6px">OPEN THEM</button>`; } }
@@ -1696,7 +1701,8 @@ async function boot() {
     else remember(null);
   }
 }
-function pinMoment(name) { S.sheet = null; S.ov = `<div class="lbl amber">YOU FOUND SOMETHING</div><span class="stamp">PINNED</span><h2 class="serif" style="font:italic 900 34px/1.05 'Playfair Display'">${name}</h2><p class="mono" style="margin:0;color:var(--mute);font-size:12px">${S.mode === 'tv' ? 'Now on the TV board' : 'Now on everyone\'s board'}</p>`; render(); setTimeout(() => { S.ov = null; render(); }, 1300); }
+function pinMoment(name) { S.sheet = null; clearTimeout(pinMomentT); S.ov = `<div class="lbl amber">YOU FOUND SOMETHING</div><span class="stamp">PINNED</span><h2 class="serif" style="font:italic 900 34px/1.05 'Playfair Display'">${name}</h2><p class="mono" style="margin:0;color:var(--mute);font-size:12px">${hasTV() ? 'Now on the TV board' : 'Now on everyone\'s board'}</p><button class="ovgo" data-a="toboard">Arrange on the board →</button>`; render(); pinMomentT = setTimeout(() => { S.ov = null; render(); }, 2400); }
+let pinMomentT = null;
 
 /* ---------- pinch / wheel / double-tap zoom for scene photos ----------
    zs.x/zs.y are offsets as a fraction of the box, so the same view lands right on any screen size. */
@@ -1858,6 +1864,7 @@ app.addEventListener('click', async e => {
     await netPush('pins', {id:'victim', by:ME, note:'', x:50, y:16, r:0});
     netUpdate('meta', {phase:'game', round:1, endsAt:net.now() + ROUND_SECS * 1000});
   }
+  else if (a === 'toboard') { clearTimeout(pinMomentT); S.ov = null; S.tab = 'board'; S.sel = null; S.tie = false; render(); }
   else if (a === 'tab') { S.tab = v; S.sel = null; S.tie = false; render(); }
   else if (a === 'open') openItem(v);
   else if (a === 'opensus') openSus(v);
