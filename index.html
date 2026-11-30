@@ -40,8 +40,6 @@ a{color:inherit}
 .btn.sm{padding:11px 18px;font-size:13px;letter-spacing:4px}
 .hero{padding:calc(70px + 7vw) 28px 0;background:radial-gradient(ellipse at 30% 10%,#2a1c12,#120c07 70%)}
 .board{position:relative;max-width:1318px;margin:0 auto;padding:clamp(10px,1.8vw,26px);background:linear-gradient(135deg,#5a3a22,#3a2414 40%,#4a2e1a);box-shadow:0 30px 60px rgba(0,0,0,.7),inset 0 0 0 2px #2a1a0e}
-.toplogo{position:absolute;left:50%;top:0;z-index:5;transform:translate(-50%,-62%);filter:drop-shadow(0 18px 18px rgba(0,0,0,.65))}
-.toplogo .tblock{margin-top:0!important}
 .topin .herologo{margin:0 auto 6px;width:max-content;zoom:1.25;filter:drop-shadow(0 14px 18px rgba(0,0,0,.7))}.herologo .tblock{margin:40px 0 34px!important}
 .herokick{margin-bottom:18px}
 @media (max-width:820px){.topin .herologo{zoom:.95}}
@@ -128,8 +126,6 @@ h1 em,h2 em{font-style:normal;color:#ff3b4e}
 .fs p{margin:0;font:400 17px/1.5 'Playfair Display',serif;color:#cfc8bb}
 /* one screen, every phone */
 .dark{background:linear-gradient(180deg,#120c07,#1a0f0a 50%,#120c07)}
-.stagebox{position:relative;width:100%;aspect-ratio:1200/690}
-.stage{position:absolute;left:0;top:0;width:1200px;height:690px;transform-origin:0 0}
 .sp em{position:absolute;left:50%;top:calc(100% + 14px);transform:translateX(-50%);white-space:nowrap;font:600 12px Cinzel,serif;font-style:normal;letter-spacing:3px;color:#d8c3a5}
 .sthr{position:absolute;inset:0;width:100%;height:100%;z-index:2;overflow:visible;filter:drop-shadow(0 4px 3px rgba(0,0,0,.5))}
 .tvset{position:absolute;left:300px;top:20px;width:600px;padding:12px 12px 20px;background:#0a0a0a;border-radius:10px;box-shadow:0 40px 80px rgba(0,0,0,.7),inset 0 0 0 2px #2a2a2a,0 0 120px rgba(255,170,90,.12)}
@@ -291,6 +287,15 @@ svg.twine{position:absolute;left:0;top:0;overflow:visible;pointer-events:none}
 .board .cork{height:auto;aspect-ratio:1318/948}
 section[id]{scroll-margin-top:72px}
 .nav .links a.jlink{display:inline;font-size:15px;color:#d8c3a5;border-bottom:1px solid rgba(216,195,165,.35)}
+
+/* one section: the board is the shared screen, the phones are the roles */
+.keyart.combo{padding:34px 28px 0;background:none}
+.combo .board{max-width:1180px}
+.roles{position:relative;z-index:6;display:flex;justify-content:center;gap:clamp(14px,4vw,64px);margin:clamp(-120px,-8.5vw,-30px) auto 0;max-width:1180px;padding:0 10px}
+.roles .sp{position:relative;margin:0;width:clamp(84px,11vw,150px);transform:translateY(var(--y,0)) rotate(var(--r,0));flex:none}
+.roles figcaption{position:absolute;left:50%;top:calc(100% + 16px);transform:translateX(-50%) rotate(calc(var(--r,0) * -1));white-space:nowrap;font:600 clamp(9px,.9vw,12px) Cinzel,serif;letter-spacing:.25em;color:#d8c3a5}
+.combo + .wrap .legend{margin-top:clamp(70px,8vw,110px)}
+@media (max-width:820px){.keyart.combo{padding:24px 14px 0}.roles{gap:2.5vw;padding:0}.roles .sp{width:20vw;--y:0px!important;transform:translateY(calc(var(--y,0) * .4)) rotate(var(--r,0))}.roles figcaption{white-space:normal;width:22vw;text-align:center;line-height:1.35;letter-spacing:.1em;font-size:8px;top:calc(100% + 10px)}}
 </style></head><body>
 <nav class="nav"><a class="mono" href="#top" aria-label="Red Thread, back to top"><img src="favicon.svg" alt="Red Thread"></a>
   <div class="links"><a href="#how">How it plays</a><a href="#cases">Cases</a><a href="#play">Where to play</a><a class="jlink" href="play/?join">Join with a code</a><a class="btn sm red" href="#cases">Play now</a></div></nav>
@@ -310,15 +315,15 @@ section[id]{scroll-margin-top:72px}
     <div class="fs"><div class="pf"><span class="pin2"></span><img src="home/img/ph-vote.jpg" alt="Naming the killer"></div><b>04</b><h3>Make the accusation</h3><p>Name the killer, the method and the motive. Get all three and the case is yours.</p></div>
   </div></div></section>
 
-<section id="screens" class="dark"><div class="wrap"><div class="kick">ONE SCREEN. EVERY PHONE.</div><h2>Play it your way.</h2>
-  <div class="stagebox"><div class="stage" id="stage">
-    <div class="tvset"><img src="home/img/tv.jpg" alt="The murder board on a TV"></div>
-    <div class="sp" style="left:40px;top:330px;transform:rotate(-7deg)"><img src="home/img/ph-doc.jpg" alt=""><em>THE READER</em></div>
-    <div class="sp" style="left:230px;top:380px;transform:rotate(4deg)"><img src="home/img/ph-ev3d.jpg" alt=""><em>THE EVIDENCE TECH</em></div>
-    <div class="sp" style="left:830px;top:380px;transform:rotate(-4deg)"><img src="home/img/ph-suspects.jpg" alt=""><em>THE INTERROGATOR</em></div>
-    <div class="sp" style="left:1020px;top:330px;transform:rotate(7deg)"><img src="home/img/ph-files.jpg" alt=""><em>THE ARCHIVIST</em></div>
-  </div></div>
-  <div class="legend"><div><b>Play competitively</b><span>Everyone works the whole case. Keep your hunches to yourself, and the sharpest accusation takes the points.</span></div>
+<section id="screens" class="dark"><div class="wrap"><div class="kick">ONE SCREEN. EVERY PHONE.</div><h2>Play it your way.</h2></div>
+  <div class="keyart combo"><div class="board"><div class="cork"><div id="art"></div></div></div>
+    <div class="roles">
+      <figure class="sp" style="--r:-6deg"><img src="home/img/ph-doc.jpg" alt="The Reader's phone: a witness statement"><figcaption>THE READER</figcaption></figure>
+      <figure class="sp" style="--r:3deg;--y:26px"><img src="home/img/ph-ev3d.jpg" alt="The Evidence Tech's phone: the matchbox in 3D"><figcaption>THE EVIDENCE TECH</figcaption></figure>
+      <figure class="sp" style="--r:-3deg;--y:26px"><img src="home/img/ph-suspects.jpg" alt="The Interrogator's phone: the suspects"><figcaption>THE INTERROGATOR</figcaption></figure>
+      <figure class="sp" style="--r:6deg"><img src="home/img/ph-files.jpg" alt="The Archivist's phone: the case files"><figcaption>THE ARCHIVIST</figcaption></figure>
+    </div></div>
+  <div class="wrap"><div class="legend"><div><b>Play competitively</b><span>Everyone works the whole case. Keep your hunches to yourself, and the sharpest accusation takes the points.</span></div>
     <div><b>Assign roles</b><span>Split the case up. One reads the files, one handles the evidence, one works the suspects, and it all comes together on the board.</span></div></div></div></section>
 
 <section id="feat"><div class="wrap"><div class="tiles">
@@ -327,7 +332,6 @@ section[id]{scroll-margin-top:72px}
   <div class="tile"><div class="tim mugs"><img src="img/suspect-roylott.jpg" alt="Dr. Roylott"><img src="img/suspect-helen.jpg" alt="Helen Stoner"><img src="img/suspect-croft.jpg" alt="Croft"><img src="img/suspect-price.jpg" alt="Edmund Price"></div><h3>Every alibi has a crack</h3><p>Four suspects, four stories. Only one of them is lying about the thing that counts.</p></div>
 </div></div></section>
 
-<section class="keyart"><div class="board"><div class="toplogo" id="toplogo"></div><div class="cork"><div id="art"></div></div></div></section>
 
 <section id="accuse"><div class="wrap split"><div class="simg"><img src="home/img/couch.jpg" alt="Four friends on a couch with their phones, one pointing up at the murder board on the TV" style="object-position:50% 28%"></div>
   <div class="stxt"><div class="kick">THE FINAL ROUND</div><h2>Point the finger.<br><em>Then prove it.</em></h2>
@@ -385,9 +389,8 @@ function step(now){let moving=false;TS.forEach((s,i)=>{const p=paths[i];if(now-t
   p.setAttribute('d',`M${s.A[0]} ${s.A[1]} Q${s.c[0].toFixed(1)} ${s.c[1].toFixed(1)} ${s.B[0]} ${s.B[1]}`);});if(moving)requestAnimationFrame(step);}
 paths.forEach(p=>p.setAttribute('d',''));
 new IntersectionObserver((es,o)=>{if(es[0].isIntersecting){o.disconnect();t00=performance.now();requestAnimationFrame(step);}},{threshold:.3}).observe(document.querySelector('.keyart'));
-document.getElementById('toplogo').innerHTML = logo();
 document.getElementById('herologo').innerHTML = logo();
-const fitArt = () => { const c = document.querySelector('.board .cork'), a = document.getElementById('art'); a.style.transform = `scale(${c.clientWidth / 1318})`; const tl = document.getElementById('toplogo'); tl.style.zoom = Math.max(.42, c.clientWidth / 1318 * 1.25); document.querySelector('.keyart').style.paddingTop = (tl.getBoundingClientRect().height * .62 + 40) + 'px'; };
+const fitArt = () => { const c = document.querySelector('.board .cork'), a = document.getElementById('art'); a.style.transform = `scale(${c.clientWidth / 1318})`; };
 fitArt(); addEventListener('resize', fitArt);
 if (document.fonts) document.fonts.ready.then(fitArt);
 /* how-it-plays thread and the one-screen diagram: pinned threads with the same hang as the game */
@@ -395,7 +398,7 @@ const hang=(A,B)=>{const[qx,qy]=rest(A,B);return `M${A[0]} ${A[1]} Q${qx} ${qy} 
 function drawFlow(){const f=document.getElementById('flow'),svg=document.getElementById('fthr');if(!f||getComputedStyle(svg).display==='none')return;const fb=f.getBoundingClientRect();
   const P=[...f.querySelectorAll('.pin2')].map(p=>{const r=p.getBoundingClientRect();return[r.left+r.width/2-fb.left,r.top+r.height/2-fb.top];});
   svg.setAttribute('viewBox',`0 0 ${fb.width} ${fb.height}`);let d='';for(let i=1;i<P.length;i++)d+=hang(P[i-1],P[i])+' ';svg.querySelector('path').setAttribute('d',d);}
-function drawStage(){const box=document.querySelector('.stagebox'),st=document.getElementById('stage');st.style.transform=`scale(${box.clientWidth/1200})`;}
+function drawStage(){}
 
 /* cases: shared catalogue, shown as a slideshow with the playable case in the middle */
 (function(){const all=window.RT_CASES||[];if(!all.length)return;
