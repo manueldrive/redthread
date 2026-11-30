@@ -269,8 +269,8 @@ section[id]{scroll-margin-top:72px}
 .roles{position:relative;z-index:6;display:flex;justify-content:center;gap:clamp(14px,4vw,64px);margin:clamp(-120px,-8.5vw,-30px) auto 0;max-width:1180px;padding:0 10px}
 .roles .sp{position:relative;margin:0;width:clamp(84px,11vw,150px);transform:translateY(var(--y,0)) rotate(var(--r,0));flex:none}
 .roles figcaption{position:absolute;left:50%;top:calc(100% + 16px);transform:translateX(-50%) rotate(calc(var(--r,0) * -1));white-space:nowrap;font:600 clamp(9px,.9vw,12px) Cinzel,serif;letter-spacing:.25em;color:#d8c3a5}
-.combo + .wrap .legend{margin-top:clamp(70px,8vw,110px)}
-@media (max-width:820px){.keyart.combo{padding:24px 14px 0}.roles{gap:2.5vw;padding:0}.roles .sp{width:20vw;--y:0px!important;transform:translateY(calc(var(--y,0) * .4)) rotate(var(--r,0))}.roles figcaption{white-space:normal;width:22vw;text-align:center;line-height:1.35;letter-spacing:.1em;font-size:8px;top:calc(100% + 10px)}}
+.combo + .wrap .ways{margin:clamp(70px,8vw,110px) auto 0;max-width:720px;text-align:center;font:italic 400 19px/1.55 "Playfair Display",serif;color:#a9a39a}
+@media (max-width:820px){.combo + .wrap .ways{font-size:16px;margin-top:56px}.keyart.combo{padding:24px 14px 0}.roles{gap:2.5vw;padding:0}.roles .sp{width:20vw;--y:0px!important;transform:translateY(calc(var(--y,0) * .4)) rotate(var(--r,0))}.roles figcaption{white-space:normal;width:22vw;text-align:center;line-height:1.35;letter-spacing:.1em;font-size:8px;top:calc(100% + 10px)}}
 
 /* phone: how are you playing? */
 .hsheet{position:fixed;inset:0;z-index:50}
@@ -313,16 +313,15 @@ section[id]{scroll-margin-top:72px}
     <div class="fs"><div class="pf"><span class="pin2"></span><img src="home/img/ph-vote.jpg" alt="Naming the killer"></div><b>04</b><h3>Make the accusation</h3><p>Name the killer before the clock runs out.</p></div>
   </div></div></section>
 
-<section id="screens" class="dark"><div class="wrap"><div class="kick">ONE SCREEN. EVERY PHONE.</div><h2>Compete, or split the case.</h2></div>
+<section id="screens" class="dark"><div class="wrap"><div class="kick">ONE SCREEN. EVERY PHONE.</div><h2>Everyone builds the same board.</h2></div>
   <div class="keyart combo"><div class="board"><div class="cork"><div id="art"></div></div></div>
     <div class="roles">
-      <figure class="sp" style="--r:-6deg"><img src="home/img/ph-doc.jpg" alt="The Reader's phone: a witness statement"><figcaption>THE READER</figcaption></figure>
-      <figure class="sp" style="--r:3deg;--y:26px"><img src="home/img/ph-ev3d.jpg" alt="The Evidence Tech's phone: the matchbox in 3D"><figcaption>THE EVIDENCE TECH</figcaption></figure>
-      <figure class="sp" style="--r:-3deg;--y:26px"><img src="home/img/ph-suspects.jpg" alt="The Interrogator's phone: the suspects"><figcaption>THE INTERROGATOR</figcaption></figure>
-      <figure class="sp" style="--r:6deg"><img src="home/img/ph-files.jpg" alt="The Archivist's phone: the case files"><figcaption>THE ARCHIVIST</figcaption></figure>
+      <figure class="sp" style="--r:-6deg"><img src="home/img/ph-doc.jpg" alt="A witness statement in the Files tab"><figcaption>FILES</figcaption></figure>
+      <figure class="sp" style="--r:3deg;--y:26px"><img src="home/img/ph-ev3d.jpg" alt="The matchbox in 3D in the Evidence tab"><figcaption>EVIDENCE</figcaption></figure>
+      <figure class="sp" style="--r:-3deg;--y:26px"><img src="home/img/ph-suspects.jpg" alt="The four suspects"><figcaption>SUSPECTS</figcaption></figure>
+      <figure class="sp" style="--r:6deg"><img src="home/img/ph-board.jpg" alt="The shared murder board on a phone"><figcaption>BOARD</figcaption></figure>
     </div></div>
-  <div class="wrap"><div class="legend"><div><b>Play competitively</b><span>Everyone works the whole case. Keep your hunches to yourself, and the sharpest accusation takes the points.</span></div>
-    <div><b>Assign roles</b><span>Split the case up. One reads the files, one handles the evidence, one works the suspects, and it all comes together on the board.</span></div></div></div></section>
+  <div class="wrap"><p class="ways">Play it competitively, with everyone working the whole case and keeping their hunches close. Or split the files, evidence and suspects between you and crack it together.</p></div></section>
 
 
 
