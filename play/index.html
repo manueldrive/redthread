@@ -1342,6 +1342,7 @@ function attFrame(now) {
 }
 addEventListener('resize', attFit);
 /* going straight into a room: show the empty board instead of the case picker while it opens */
+const TV_PAPER = false;
 function tvwait() {
   return `<section class="tvc"><div class="tvframe"><div class="cork"><div class="clogo">${logo()}</div><div class="clabel"><span>OPENING THE CASE FILE</span></div></div></div><aside class="tvcside"></aside></section>`;
 }
@@ -1376,7 +1377,7 @@ function tvboard() {
     const ready = PLAYERS.length >= 2;
     const btn = !tvRoom ? '' : ph === 'brief' ? '<button class="cbtn bigbtn" data-a="tvbegin">START THE CLOCK</button>' : ready ? '<button class="cbtn bigbtn" data-a="tvstart">PLAY THIS CASE</button>' : '<button class="cbtn bigbtn" disabled>WAITING FOR DETECTIVES</button>';
     const label = ph === 'brief' ? `READING THE BRIEFING · ${esc(P_(S.host).n).toUpperCase()} STARTS THE CLOCK` : !ready ? 'WAITING FOR DETECTIVES' : `${esc(P_(S.host).n).toUpperCase()} CAN START FROM THEIR PHONE`;
-    /* lobby: the case's title card over its cover; briefing: the newspaper front page, if the case has one */
+    /* lobby and briefing: the case's title card over its cover. The newspaper front page (cases.js paper:) is built but parked: set TV_PAPER to show it during the briefing */
     const np = c.paper, cast = SUS.slice(0, 4);
     const titleCard = `<div class="tvcard"><div class="tvcbg" style="background-image:url(${IMG(c.img)})"></div><div class="tvcsh"></div>
         <div class="tvct"><div class="k">CASE ${c.no} · ${c.where}</div><h1>${c.n}</h1><p>${c.line || ''}</p><div class="m">${(c.meta || '').toUpperCase()}</div></div>
@@ -1385,7 +1386,7 @@ function tvboard() {
     const paper = np && `<div class="tvnews"><div class="np"><div class="mast"><b>${np.name}</b><small><span>${np.place}</span><span>${np.date}</span><span>${np.price}</span></small></div>
         <h1>${np.head}</h1><h2>${np.deck}</h2><div class="cols"><figure><img src="${IMG(c.img)}" alt=""><figcaption>${np.cap}</figcaption></figure><div>${np.body.map(t => `<p>${t}</p>`).join('')}</div></div></div>
         <div class="tvcstat"><i></i>${label}</div></div>`;
-    return `<section class="tvc tvpre">${ph === 'brief' && paper ? paper : titleCard}
+    return `<section class="tvc tvpre">${TV_PAPER && ph === 'brief' && paper ? paper : titleCard}
       <aside class="tvcside"><div class="lined wanted"><span class="tack" style="position:absolute;left:50%;top:-9px;margin-left:-9px;width:18px;height:18px;border-radius:50%;background:#FF3B4E;box-shadow:0 0 0 2px #141414"></span><div class="kick" style="color:#8a1c26">DETECTIVES WANTED</div>${svg ? `<div class="qrw">${svg}</div>` : ''}<div class="rc">${esc(tvCode)}</div><em>${esc(JOIN_URL)}</em></div>
         <div class="kick" style="margin:3.4vh 0 0">SIGNED IN · ${PLAYERS.length} / 6</div>${tvSeats(6)}${btn}<button class="tvlink" data-a="tvother">Back to the cases</button></aside></section>`;
   }
