@@ -790,6 +790,11 @@ body.tvmode #present .pbtn{display:none}
 .phs.o{font-weight:400;font-style:italic;color:#6e6a63}.phs.o i{border:1px solid #6e6a63}
 .phshare{position:relative;z-index:1;display:flex;align-items:center;justify-content:center;gap:10px;margin:18px 22px 0;padding:13px;border:1px solid #4a3d30;background:rgba(242,238,230,.04);color:#F2EEE6;font:700 12px Cinzel,serif;letter-spacing:.22em;text-transform:uppercase;cursor:pointer}
 .phshare svg{width:18px;height:18px;stroke:#F2EEE6;fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.phrow{display:flex;align-items:center;justify-content:center;gap:12px;margin-top:2px}
+.phsh{display:inline-flex;align-items:center;gap:6px;padding:5px 10px;border:1px solid #b9b2a4;background:#fff8;color:#141414;font:700 10px Cinzel,serif;letter-spacing:.2em;cursor:pointer}
+.phsh svg{width:13px;height:13px;stroke:#141414;fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.phadd{position:relative;z-index:1;align-self:flex-start;margin:12px 22px 0;padding:0;background:none;border:0;color:#a9a39a;font:400 15px 'Playfair Display',serif;text-decoration:underline;text-underline-offset:3px;cursor:pointer}
+.phct h1{font-size:clamp(30px,9vw,40px)}
 .phaside{margin:14px 22px 0;font:400 14px/1.45 'Playfair Display',serif;color:#a9a39a}.phaside b{color:#F2EEE6}
 .phaside.ok{color:#7CE38B}
 .phstat{display:flex;align-items:center;gap:10px;margin:0 22px 14px;font:600 10px Cinzel,serif;letter-spacing:.28em;color:#d8c3a5}
@@ -951,24 +956,26 @@ function coverHead(kick, line) {
     <button class="back" data-a="home" aria-label="Leave the room">‹</button>
     <div class="phct"><div class="k">${kick}</div><h1>${c.n}</h1><p>${line || c.line || ''}</p></div></div>`;
 }
-function phSeats(host) {
+function phSeats(host, compact) {
   const list = S.joined.map(P_);
   const rows = list.map(p => `<div class="phs"><i style="background:${p.c}"></i>${esc(p.n)}<small>${p.id === host ? (p.id === 'me' ? 'HOST' : 'HOST') : p.id === 'me' ? 'YOU' : p.on === false ? 'AWAY' : ''}</small></div>`);
-  if (list.length < 6) rows.push(`<div class="phs o"><i></i>${6 - list.length} open seat${6 - list.length === 1 ? '' : 's'}</div>`);
+  if (!compact && list.length < 6) rows.push(`<div class="phs o"><i></i>${6 - list.length} open seat${6 - list.length === 1 ? '' : 's'}</div>`);
   return `<div class="phseats"><div class="k">SIGNED IN · ${list.length} / 6</div>${rows.join('')}</div>`;
 }
 function lobby() {
   const ok = S.joined.length >= 2, tvRoom = roomData && roomData.meta.tv, tv = hasTV();
   const c = CASES.find(x => x.id === S.case) || CASES[0];
-  const status = !ok ? 'WAITING FOR A DETECTIVE' : 'READY WHEN YOU ARE';
+  const share = `<button class="phsh" data-a="sharecode" aria-label="Share the room code"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12M7 8l5-5 5 5"/><path d="M5 13v6a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-6"/></svg>SHARE</button>`;
+  const tvLine = tvRoom ? '' : tv ? `<p class="phaside ok">TV connected. The board is on the TV.</p>`
+    : S.tvHelp ? `<p class="phaside">Open <b>${esc(TV_URL)}</b> on the TV and enter <b>${esc(S.code)}</b>. The board moves there.</p>`
+    : `<button class="phadd" data-a="tvhelp">+ Add a TV</button>`;
   return `<section class="scr phlob">${tvRoom ? coverHead("YOU'RE THE HOST", 'The board is on the TV.<br>You run the game from here.') : coverHead(`CASE ${c.no} · ${c.where}`)}
-    ${tvRoom ? '' : `<div class="phnote"><div class="k">DETECTIVES WANTED</div><b>${esc(S.code)}</b><small>${esc(SITE)} · Join with a code</small></div>`}
-    <button class="phshare" data-a="sharecode"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12M7 8l5-5 5 5"/><path d="M5 13v6a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-6"/></svg>${tvRoom ? 'Invite friends' : 'Text the code to friends'}</button>
-    ${phSeats('me')}
-    ${tvRoom ? '' : tv ? `<p class="phaside ok">TV connected. The board is on the TV.</p>` : `<p class="phaside">Found a TV after all? Open <b>${esc(TV_URL)}</b> on it and enter <b>${esc(S.code)}</b>.</p>`}
+    ${tvRoom ? `<button class="phshare" data-a="sharecode"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12M7 8l5-5 5 5"/><path d="M5 13v6a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-6"/></svg>Invite friends</button>`
+      : `<div class="phnote"><div class="k">DETECTIVES WANTED</div><b>${esc(S.code)}</b><div class="phrow"><small>${esc(SITE)}</small>${share}</div></div>`}
+    ${phSeats('me', true)}
+    ${tvLine}
     <div class="grow"></div>
-    <div class="phstat"><i class="${ok ? '' : 'wait'}"></i>${status}</div>
-    <button class="cbtn" data-a="start" ${ok ? '' : 'disabled'}>OPEN THE CASE</button></section>`;
+    <button class="cbtn" data-a="start" ${ok ? '' : 'disabled'}>${ok ? 'OPEN THE CASE' : 'WAITING FOR FRIENDS'}</button></section>`;
 }
 function join() {
   const me = P_('me'), code = S.code || '';
@@ -1836,6 +1843,7 @@ app.addEventListener('click', async e => {
   }
   else if (a === 'tipgo') { S.tip = +v; startTips(); S.tip = +v; render(); }
   else if (a === 'tipnext') { const n = (S.tip + 1) % TIPS.length; startTips(); S.tip = n; render(); }
+  else if (a === 'tvhelp') { S.tvHelp = true; render(); }
   else if (a === 'sharecode') {
     const c = CASES.find(x => x.id === S.case) || CASES[0], link = location.protocol + '//' + SITE + '/?join=' + S.code;
     const text = `Join my Red Thread game: ${c.n}. Room code ${S.code}.`;
