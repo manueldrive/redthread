@@ -271,6 +271,27 @@ section[id]{scroll-margin-top:72px}
 .roles figcaption{position:absolute;left:50%;top:calc(100% + 16px);transform:translateX(-50%) rotate(calc(var(--r,0) * -1));white-space:nowrap;font:600 clamp(9px,.9vw,12px) Cinzel,serif;letter-spacing:.25em;color:#d8c3a5}
 .combo + .wrap .legend{margin-top:clamp(70px,8vw,110px)}
 @media (max-width:820px){.keyart.combo{padding:24px 14px 0}.roles{gap:2.5vw;padding:0}.roles .sp{width:20vw;--y:0px!important;transform:translateY(calc(var(--y,0) * .4)) rotate(var(--r,0))}.roles figcaption{white-space:normal;width:22vw;text-align:center;line-height:1.35;letter-spacing:.1em;font-size:8px;top:calc(100% + 10px)}}
+
+/* phone: how are you playing? */
+.hsheet{position:fixed;inset:0;z-index:50}
+.hscrim{position:absolute;inset:0;background:rgba(0,0,0,.66)}
+.hpanel{position:absolute;left:0;right:0;bottom:0;background:#141210;border-top:1px solid #2a2118;border-radius:22px 22px 0 0;padding:22px 20px calc(26px + env(safe-area-inset-bottom));animation:hup .25s ease-out}
+@keyframes hup{from{transform:translateY(40px);opacity:0}}
+.hpanel .grab{width:44px;height:5px;border-radius:3px;background:#3a3a40;margin:0 auto 16px}
+.hpanel .k{font:600 11px Cinzel,serif;letter-spacing:.32em;color:#a08c72}
+.hpanel h3{margin:6px 0 16px;font:900 30px 'Playfair Display',serif;color:#F2EEE6}
+.hopt{display:flex;gap:14px;align-items:flex-start;width:100%;text-align:left;border:1px solid #3a3128;background:none;color:#bdb3a3;padding:16px;margin-bottom:12px;font:400 14px/1.4 'Playfair Display',serif;cursor:pointer}
+.hopt b{display:block;font:700 19px 'Playfair Display',serif;color:#F2EEE6;margin-bottom:2px}
+.hopt svg{flex:none;width:30px;height:30px;stroke:#F2EEE6;fill:none;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
+.hopt.on{border-color:#d02a3b;background:linear-gradient(180deg,#2a1510,#1b1210)}
+.hgo,.hok{display:block;width:100%;margin-top:6px;text-align:center}
+.hok{background:#F2EEE6;color:#141414;border:0}
+.hsteps{list-style:none;counter-reset:s;margin:0 0 16px;padding:0}
+.hsteps li{counter-increment:s;position:relative;padding:12px 0 12px 40px;border-bottom:1px solid #2a2118;font:400 14px/1.45 'Playfair Display',serif;color:#bdb3a3}
+.hsteps li::before{content:counter(s);position:absolute;left:0;top:10px;font:700 24px Cinzel,serif;color:#d02a3b}
+.hsteps b{display:block;font:700 17px 'Playfair Display',serif;color:#F2EEE6}
+.hsteps .url{display:inline-block;margin-top:6px;font:600 15px 'IBM Plex Mono',monospace;background:#F2EEE6;color:#141414;padding:4px 8px}
+.hback{display:block;margin:12px auto 0;background:none;border:0;color:#a08c72;font:400 15px 'Playfair Display',serif;text-decoration:underline;cursor:pointer}
 </style></head><body>
 <nav class="nav"><a class="mono" href="#top" aria-label="Red Thread, back to top"><img src="favicon.svg" alt="Red Thread"></a>
   <div class="links"><a class="jlink" href="play/?join">Join with a code</a><a class="btn sm red" href="#cases">Play now</a></div></nav>
@@ -318,6 +339,16 @@ section[id]{scroll-margin-top:72px}
 
 <section class="last"><div class="wrap split"><div class="stxt"><div class="kick">YOUR MOVE</div><h2>Follow the thread.<br><em>Find the killer.</em></h2><a class="btn red" href="#cases">Play now</a></div><div class="simg"><img src="home/img/pov.jpg" alt="A hand holding a phone with a clue on it, the murder board on the TV behind"></div></div></section>
 
+<div class="hsheet" id="hsheet" hidden><div class="hscrim" data-x></div><div class="hpanel" role="dialog" aria-modal="true" aria-labelledby="hsq">
+  <div class="grab"></div>
+  <div class="hstep" id="hs1"><div class="k" id="hscase">THE SPECKLED BAND</div><h3 id="hsq">How are you playing?</h3>
+    <button class="hopt" data-mode="tv"><svg viewBox="0 0 24 24"><rect x="2" y="4" width="20" height="13" rx="1"/><path d="M8 21h8M12 17v4"/></svg><span><b>On a TV</b>The board goes on a TV or laptop everyone can see.</span></button>
+    <button class="hopt on" data-mode="phones"><svg viewBox="0 0 24 24"><rect x="6" y="2" width="12" height="20" rx="2"/><path d="M11 18h2"/></svg><span><b>Phones only</b>No big screen. Everyone plays on their own phone.</span></button>
+    <a class="btn red hgo" id="hgo" href="#">START THE ROOM</a></div>
+  <div class="hstep" id="hs2" hidden><div class="k">ON A TV</div><h3>Put the case on the big screen</h3>
+    <ol class="hsteps"><li><b>On the TV or laptop, go to</b><span class="url">playredthread.com</span></li><li><b>Choose <span id="hscase2">The Speckled Band</span></b>The TV shows a room code and a QR code.</li><li><b>Scan it with this phone</b>The first phone in runs the game. Friends scan the same code.</li></ol>
+    <button class="btn hok" data-x>GOT IT</button><button class="hback" id="hback">Back</button></div>
+</div></div>
 <footer><a class="fmono" href="#top" aria-label="Red Thread, back to top"><img src="favicon.svg" alt="Red Thread"></a>
   <nav class="flinks"><a href="play/?join">Join with a code</a><a href="#cases">Play now</a></nav>
   <small>© 2026 Red Thread · A murder mystery party game</small></footer>
@@ -390,4 +421,17 @@ function drawStage(){}
   let x0=null;box.addEventListener('touchstart',e=>{x0=e.touches[0].clientX;},{passive:true});box.addEventListener('touchend',e=>{if(x0==null)return;const dx=e.changedTouches[0].clientX-x0;if(Math.abs(dx)>40)go(k+(dx<0?1:-1));x0=null;});
   addEventListener('resize',()=>go(k));go(k);requestAnimationFrame(()=>go(k));})();
 const drawAll=()=>{drawFlow();drawStage();};drawAll();addEventListener('resize',drawAll);addEventListener('load',drawAll);if(document.fonts)document.fonts.ready.then(drawAll);
+
+/* on a phone, Play this case asks where the board goes before doing anything */
+(function(){const sh=document.getElementById('hsheet');if(!sh)return;let cid='speckled',mode='phones';
+  const isPhone=()=>matchMedia('(pointer:coarse)').matches&&Math.min(innerWidth,innerHeight)<600;
+  const s1=document.getElementById('hs1'),s2=document.getElementById('hs2'),go=document.getElementById('hgo');
+  const pick=m=>{mode=m;sh.querySelectorAll('.hopt').forEach(b=>b.classList.toggle('on',b.dataset.mode===m));go.textContent=m==='tv'?'CONTINUE':'START THE ROOM';};
+  const open=(id,name)=>{cid=id;document.getElementById('hscase').textContent=name.toUpperCase();document.getElementById('hscase2').textContent=name;s1.hidden=false;s2.hidden=true;pick('phones');sh.hidden=false;document.body.style.overflow='hidden';};
+  const close=()=>{sh.hidden=true;document.body.style.overflow='';};
+  document.addEventListener('click',e=>{const a=e.target.closest('a[href*="tv/?case="]');if(!a||!isPhone())return;e.preventDefault();const id=new URL(a.href).searchParams.get('case');const c=(window.RT_CASES||[]).find(x=>x.id===id);open(id,c?c.n:'this case');});
+  sh.addEventListener('click',e=>{if(e.target.closest('[data-x]')){close();return;}const o=e.target.closest('.hopt');if(o)pick(o.dataset.mode);});
+  go.addEventListener('click',e=>{e.preventDefault();if(mode==='phones')location.href='play/?host='+encodeURIComponent(cid);else{s1.hidden=true;s2.hidden=false;}});
+  document.getElementById('hback').addEventListener('click',()=>{s2.hidden=true;s1.hidden=false;});
+  addEventListener('keydown',e=>{if(e.key==='Escape'&&!sh.hidden)close();});})();
 </script></body></html>

@@ -764,6 +764,44 @@ body.tvmode #present .pbtn{display:none}
 .tvnews figcaption{font:italic 400 .83vw 'Old Standard TT',serif;margin-top:.6vh}
 .tvnews p{margin:0 0 1.3vh;font:400 1.1vw/1.45 'Old Standard TT',serif;text-align:justify;hyphens:auto}
 .tvnews p:first-child::first-letter{float:left;font:700 3.3vw/.8 'Old Standard TT',serif;padding:.6vh .4vw 0 0}
+
+/* phone lobby: same family as the TV title card */
+.phlob{padding:0 0 18px;gap:0}
+.phcover{position:relative;flex:none;height:min(44svh,340px);margin-bottom:-56px}
+.phcbg{position:absolute;inset:0;background:62% center/cover;filter:grayscale(1) contrast(1.05) brightness(.8)}
+.phcsh{position:absolute;inset:0;background:linear-gradient(180deg,rgba(11,9,7,.6) 0,rgba(11,9,7,.15) 22%,rgba(11,9,7,.75) 62%,#0b0907 92%)}
+.phcover .back{left:16px;top:16px}
+.phct{position:absolute;left:22px;right:22px;top:72px;color:#F2EEE6}
+.phct .k,.phlob .k{font:600 11px Cinzel,serif;letter-spacing:.32em;color:#a08c72}
+.phct .k{color:#ff6b7a}
+.phct h1{margin:10px 0 0;font:900 40px/1 'Playfair Display',serif}
+.phct p{margin:10px 0 0;font:italic 400 17px/1.35 'Playfair Display',serif;color:#e4dccf}
+.phlob{background:#0b0907;color:#F2EEE6}
+.phnote{position:relative;z-index:1;margin:0 22px;background:#F2EEE6;color:#141414;text-align:center;padding:16px 12px 12px;transform:rotate(-1.2deg);background-image:repeating-linear-gradient(#F2EEE6 0 25px,#d6dde8 25px 26px);box-shadow:0 14px 24px rgba(0,0,0,.5)}
+.phnote::before{content:"";position:absolute;left:50%;top:-9px;width:18px;height:18px;margin-left:-9px;border-radius:50%;background:#FF3B4E;box-shadow:0 0 0 2px #141414}
+.phnote .k{color:#8a1c26;letter-spacing:.28em}
+.phnote b{display:block;font:900 54px/1.05 'Playfair Display',serif;letter-spacing:.18em;padding-left:.18em}
+.phnote small{font:400 12px 'IBM Plex Mono',monospace;color:#5a554c}
+.phseats{position:relative;z-index:1;margin:22px 22px 0}
+.phseats .k{color:#d8c3a5;margin-bottom:4px}
+.phs{display:flex;align-items:center;gap:12px;padding:10px 0;border-bottom:1px solid #2a2118;font:700 19px 'Playfair Display',serif}
+.phs i{width:11px;height:11px;border-radius:50%;flex:none}
+.phs small{margin-left:auto;font:600 10px Cinzel,serif;letter-spacing:.25em;color:#a08c72}
+.phs.o{font-weight:400;font-style:italic;color:#6e6a63}.phs.o i{border:1px solid #6e6a63}
+.phaside{margin:14px 22px 0;font:400 14px/1.45 'Playfair Display',serif;color:#a9a39a}.phaside b{color:#F2EEE6}
+.phaside.ok{color:#7CE38B}
+.phstat{display:flex;align-items:center;gap:10px;margin:0 22px 14px;font:600 10px Cinzel,serif;letter-spacing:.28em;color:#d8c3a5}
+.phstat i{width:8px;height:8px;border-radius:50%;background:#7CE38B;box-shadow:0 0 8px #7CE38B}
+.phstat i.wait{background:#a08c72;box-shadow:none;animation:livep 1.4s infinite}
+.phlob .cbtn{margin:0 22px;width:auto;align-self:stretch}
+.phlob .tipC{position:relative;z-index:1;margin:0 22px}
+/* /tv on a phone */
+.phnudge{position:fixed;left:14px;right:14px;top:max(14px,env(safe-area-inset-top));z-index:60;background:#F2EEE6;color:#141414;padding:16px;box-shadow:0 14px 30px rgba(0,0,0,.6)}
+.phnudge b{display:block;font:900 19px 'Playfair Display',serif;margin-bottom:4px}
+.phnudge span{font:400 14px/1.4 'Playfair Display',serif;color:#3a3630}
+.phnudge div{display:flex;gap:10px;margin-top:12px}
+.phnudge a,.phnudge button{flex:1;text-align:center;padding:12px;font:700 11px Cinzel,serif;letter-spacing:.22em;text-decoration:none;border:1px solid #c9c2b5;background:none;color:#141414}
+.phnudge a{background:#d02a3b;border-color:#d02a3b;color:#fff}
 .minicode{display:flex;gap:12px;align-items:center;padding:1.4vh .8vw}
 .minicode .rc{font:900 clamp(30px,2.6vw,52px)/1 'Playfair Display',serif;letter-spacing:.14em}
 .minicode .mq{width:clamp(72px,5.4vw,108px);flex:none;line-height:0;background:#fff;padding:5px}.minicode .mq svg{width:100%;height:auto;display:block}
@@ -904,17 +942,30 @@ function seats(host) {
   for (let i = list.length; i < 6; i++) rows.push(`<div class="det open"><span class="pin"></span><span style="font:400 16px 'Playfair Display'">${i < 2 ? 'waiting for a detective…' : 'open seat'}</span></div>`);
   return `<div class="row" style="justify-content:space-between;margin-top:2px"><span class="kick">DETECTIVES</span><span class="kick" style="letter-spacing:2px">${list.length} / 6</span></div><div style="border-top:1px solid #2c2c31;margin-top:-6px">${rows.join('')}</div>`;
 }
+/* phone lobby, host and guests: the case's cover and title, like the TV's title card */
+function coverHead(kick, line) {
+  const c = CASES.find(x => x.id === S.case) || CASES[0];
+  return `<div class="phcover"><div class="phcbg" style="background-image:url(${IMG(c.img)})"></div><div class="phcsh"></div>
+    <button class="back" data-a="home" aria-label="Leave the room">‹</button>
+    <div class="phct"><div class="k">${kick}</div><h1>${c.n}</h1><p>${line || c.line || ''}</p></div></div>`;
+}
+function phSeats(host) {
+  const list = S.joined.map(P_);
+  const rows = list.map(p => `<div class="phs"><i style="background:${p.c}"></i>${esc(p.n)}<small>${p.id === host ? (p.id === 'me' ? 'HOST' : 'HOST') : p.id === 'me' ? 'YOU' : p.on === false ? 'AWAY' : ''}</small></div>`);
+  if (list.length < 6) rows.push(`<div class="phs o"><i></i>${6 - list.length} open seat${6 - list.length === 1 ? '' : 's'}</div>`);
+  return `<div class="phseats"><div class="k">SIGNED IN · ${list.length} / 6</div>${rows.join('')}</div>`;
+}
 function lobby() {
-  const ok = S.joined.length >= 2;
-  return `<section class="scr noir" style="gap:16px">${head('HOSTING · CASE 0221')}
-    <div class="ticket"><div class="kick" style="color:#4A4740">ROOM CODE</div><div class="rc">${esc(S.code)}</div><small>Friends tap <b style="font:900 12px 'Playfair Display';letter-spacing:1px">JOIN WITH A CODE</b> and enter this</small></div>
-    ${roomData && roomData.meta.tv ? `<p style="margin:0;text-align:center;font:400 15px/1.4 'Playfair Display';color:#BDB8AE">The murder board is on the TV. You hold the host controls: open the case when everyone's in.</p>` : `<div><div class="kick" style="margin-bottom:8px">WHERE DOES THE BOARD LIVE?</div>
-    <div class="seg">${[['tv', 'ON THE TV', 'board on the big screen'], ['phones', 'PHONES ONLY', 'everyone holds the board']].map(([k, a, b]) => `<button data-a="mode" data-v="${k}" aria-pressed="${S.mode === k}"><b>${a}</b><small>${b}</small></button>`).join('')}</div></div>
-    ${S.mode === 'tv' ? `<p style="margin:-4px 0 0;text-align:center;font:400 14px/1.4 'Playfair Display';color:#BDB8AE">On the TV or a laptop, open <b style="color:#F2EEE6">${esc(JOIN_URL)}tv</b> and enter <b style="color:#F2EEE6;letter-spacing:2px">${esc(S.code)}</b></p>` : ''}`}
-    ${seats('me')}
+  const ok = S.joined.length >= 2, tvRoom = roomData && roomData.meta.tv, tv = hasTV();
+  const c = CASES.find(x => x.id === S.case) || CASES[0];
+  const status = !ok ? 'WAITING FOR A DETECTIVE' : 'READY WHEN YOU ARE';
+  return `<section class="scr phlob">${tvRoom ? coverHead("YOU'RE THE HOST", 'The board is on the TV.<br>You run the game from here.') : coverHead(`CASE ${c.no} · ${c.where}`)}
+    ${tvRoom ? '' : `<div class="phnote"><div class="k">DETECTIVES WANTED</div><b>${esc(S.code)}</b><small>${esc(SITE)} · Join with a code</small></div>`}
+    ${phSeats('me')}
+    ${tvRoom ? '' : tv ? `<p class="phaside ok">TV connected. The board is on the TV.</p>` : `<p class="phaside">Found a TV after all? Open <b>${esc(TV_URL)}</b> on it and enter <b>${esc(S.code)}</b>.</p>`}
     <div class="grow"></div>
-    <button class="cbtn" data-a="start" ${ok ? '' : 'disabled'}>${ok ? 'OPEN THE CASE' : 'WAITING FOR A DETECTIVE…'}</button>
-    <p style="margin:-6px 0 0;text-align:center;font:400 13px 'Playfair Display';color:#8f8f96">Best with 4 to 6 detectives · about 30 minutes</p></section>`;
+    <div class="phstat"><i class="${ok ? '' : 'wait'}"></i>${status}</div>
+    <button class="cbtn" data-a="start" ${ok ? '' : 'disabled'}>OPEN THE CASE</button></section>`;
 }
 function join() {
   const me = P_('me'), code = S.code || '';
@@ -928,14 +979,12 @@ function join() {
     <button class="cbtn" id="jgo" data-a="dojoin" ${(S.hosting || code.length === 4) && (S.name || '').trim() ? '' : 'disabled'}>${S.busy ? 'CONNECTING…' : S.hosting ? 'OPEN A ROOM' : 'JOIN THE CASE'}</button></section>`;
 }
 function joined() {
-  const me = P_('me');
-  return `<section class="scr noir" style="gap:16px">${head('CASE 0221')}
+  return `<section class="scr phlob">${coverHead(`WAITING FOR ${esc(P_(S.host).n).toUpperCase()}`, hasTV() ? 'Watch the TV. The case opens there.' : '')}
     <div class="tipC" aria-live="polite"><div class="tCrow">${TIPS.map((_, i) => `<button class="tCpin${i === S.tip ? ' on' : i < S.tip ? ' done' : ''}" data-a="tipgo" data-v="${i}" aria-label="Rule ${i + 1}: ${TIPS[i][0]}" aria-current="${i === S.tip}">${i + 1}</button>`).join('<i></i>')}</div>
       <h3>${TIPS[S.tip][0]}</h3><p>${TIPS[S.tip][1]}</p><button data-a="tipnext" aria-label="Next tip">${S.tip === TIPS.length - 1 ? 'Back to the first clue' : 'Next clue'} ›</button></div>
-    ${seats(S.host)}
+    ${phSeats(S.host)}
     <div class="grow"></div>
-
-    <p style="margin:0;text-align:center;font:400 15px 'Playfair Display';color:#BDB8AE">Waiting for ${esc(P_(S.host).n)} to open the case…</p></section>`;
+    <div class="phstat"><i class="wait"></i>${esc(P_(S.host).n).toUpperCase()} OPENS THE CASE</div></section>`;
 }
 function brief(inSheet) {
   return `<section class="scr noir bf${inSheet === 'tab' ? ' bftab' : inSheet ? ' bfsheet' : ''}" style="padding:0;gap:0">
@@ -1006,8 +1055,8 @@ function card(p) {
 function fitBoardDocs() { document.querySelectorAll('.bc.docm .dwrap').forEach(w => { const sc = w.firstElementChild; if (w.clientWidth) sc.style.transform = `scale(${w.clientWidth / DOC_W})`; }); }
 function board() {
   return `<div class="board" id="board"><svg viewBox="0 0 100 100" preserveAspectRatio="none" id="strs"></svg>${S.pins.map(card).join('')}</div>
-    <div class="btools"><button class="chip" data-a="tie" aria-pressed="${S.tie}">${S.tie ? (S.sel ? 'Tap the second card' : 'Tap the first card') : 'Tie a thread'}</button><button class="chip" data-a="note">Add a note</button>${S.mode === 'tv' ? '<button class="chip" data-a="tvview" title="Preview the TV">TV</button>' : '<button class="chip" data-a="undo" title="Undo my last string">Undo</button>'}</div>
-    <p class="mono" style="margin:0;font-size:11px;color:var(--mute)">${S.pins.length < 2 ? 'Pin files, evidence and suspects to see them here' : `${S.strings.length} threads · drag cards to arrange`} · ${S.mode === 'tv' ? 'mirrored on the TV' : 'synced to every phone'}</p>`;
+    <div class="btools"><button class="chip" data-a="tie" aria-pressed="${S.tie}">${S.tie ? (S.sel ? 'Tap the second card' : 'Tap the first card') : 'Tie a thread'}</button><button class="chip" data-a="note">Add a note</button>${hasTV() ? '<button class="chip" data-a="tvview" title="Preview the TV">TV</button>' : '<button class="chip" data-a="undo" title="Undo my last string">Undo</button>'}</div>
+    <p class="mono" style="margin:0;font-size:11px;color:var(--mute)">${S.pins.length < 2 ? 'Pin files, evidence and suspects to see them here' : `${S.strings.length} threads · drag cards to arrange`} · ${hasTV() ? 'mirrored on the TV' : 'synced to every phone'}</p>`;
 }
 /* threads hang like real string: longer ones sag more, the low end pulls the curve toward it,
    and when a card moves (or a thread is first tied) the thread swings and settles on a spring */
@@ -1155,6 +1204,7 @@ function watchConnection() {
 }
 function overlays() {
   let h = tvNav();
+  if (TVMODE && !PREVIEW && S.screen === 'tventer' && !S.tvPhoneOk && onPhone()) { const pc = CASES[S.tvPick || 0]; h += `<div class="phnudge" role="dialog"><b>This is the big-screen view</b><span>Looks like you're on a phone. Host from here instead, or open this page on your TV.</span><div><a href="play/?host=${pc && !pc.soon ? pc.id : 'speckled'}">HOST FROM PHONE</a><button data-a="tvphoneok">STAY HERE</button></div></div>`; }
   if (!online && (S.code || TVMODE)) h += `<div class="netbar"><span class="spin"></span>Reconnecting… seat saved</div>`;
   if (S.toast) h += `<div class="toast"><span class="dot" style="background:${P_(S.toast.by).c}"></span><span>${S.toast.t}</span></div>`;
   if (S.sheet) h += `<div class="scrim" data-a="close"></div><div class="sheet" role="dialog">${S.sheet}</div>`;
@@ -1177,6 +1227,9 @@ function tvView() {
    Open index.html?board=CODE (or /tv/) on a TV or laptop. It watches the room without joining it:
    join code and detectives in the lobby, the live murder board during play, and anything a detective shares. */
 const TVQ = new URLSearchParams(location.search), TVMODE = TVQ.has('board');
+const SITE = location.host + location.pathname.replace(/play\/(index\.html)?$/, '').replace(/\/$/, '');
+const TV_URL = SITE + '/tv';
+const hasTV = () => !!(roomData && (roomData.meta.tv || (roomData.tvs && Object.keys(roomData.tvs).length)));
 let tvCode = (TVQ.get('board') || '').toUpperCase().replace(/[^A-Z]/g, '').slice(0, 4), tvOff = null;
 const JOIN_URL = location.host + location.pathname.replace(/index\.html$/, '');
 const joinLink = code => location.protocol + '//' + JOIN_URL + '?join=' + code;
@@ -1346,6 +1399,7 @@ const TV_PAPER = false;
 function tvwait() {
   return `<section class="tvc"><div class="tvframe"><div class="cork"><div class="clogo">${logo()}</div><div class="clabel"><span>OPENING THE CASE FILE</span></div></div></div><aside class="tvcside"></aside></section>`;
 }
+const onPhone = () => matchMedia('(pointer:coarse)').matches && Math.min(innerWidth, innerHeight) < 600;
 function tventer() {
   /* before hosting: the chosen case's setting fills the board and pushes in; a small inset shows how it plays */
   const n = CASES.length, k = Math.max(0, Math.min(n - 1, S.tvPick || 0)), c = CASES[k], M = c.slide;
@@ -1583,7 +1637,7 @@ async function createRoom() {
   for (let i = 0; i < 6; i++) { const c = rid(4).toUpperCase().replace(/[0-9]/g, () => 'ABCDEFGHJKMNPQRSTUVWXYZ'[Math.floor(Math.random() * 23)]); if (!(await net.get('redthread/rooms/' + c + '/meta'))) { code = c; break; } }
   if (!code) throw new Error('no code');
   const now = net.now();
-  await net.set('redthread/rooms/' + code, {meta:{host:ME, case:S.case, mode:'tv', phase:'lobby', round:1, created:now}, players:{[ME]:{n:S.name, c:P_('me').c, j:now, on:true}}});
+  await net.set('redthread/rooms/' + code, {meta:{host:ME, case:S.case, mode:'phones', phase:'lobby', round:1, created:now}, players:{[ME]:{n:S.name, c:P_('me').c, j:now, on:true}}});
   enterRoom(code);
 }
 async function joinRoom(code) {
@@ -1610,7 +1664,7 @@ async function boot() {
     if (!window.qrcode) window.addEventListener('load', () => { if (S.screen === 'tvboard') render(); });
     document.addEventListener('fullscreenchange', () => render());
     addEventListener('keydown', e => { if ((e.key === 'f' || e.key === 'F') && !(document.activeElement && /INPUT|TEXTAREA/.test(document.activeElement.tagName))) { if (document.fullscreenElement) document.exitFullscreen(); else document.documentElement.requestFullscreen().catch(() => {}); } });
-    app.addEventListener('click', e => { const t = e.target.closest('[data-a]'); if (!t) return; if (t.dataset.a === 'tvfs') { if (document.fullscreenElement) document.exitFullscreen(); else document.documentElement.requestFullscreen().catch(() => {}); return; } if (t.dataset.a === 'tvhost') tvHost(t.dataset.v); else if (t.dataset.a === 'tvpick') { S.tvHold = Date.now(); S.tvPick = +t.dataset.v; render(); } else if (t.dataset.a === 'tvcodeopen') { S.tvCodeOpen = true; render(); const i = $('#tvin'); if (i) i.focus(); } else if (t.dataset.a === 'tvcodeclose') { S.tvCodeOpen = false; S.tvMsg = ''; render(); } else if (t.dataset.a === 'tvother') { S.tvEnd = false; S.tvSwitch = false; if (tvOff) { tvOff(); tvOff = null; } roomData = null; tvCode = ''; S.tvMsg = ''; S.tvPick = 0; S.screen = 'tventer'; syncPresent(); render(); try { history.replaceState(null, '', location.pathname + '?board'); } catch (e) {} } else tvAction(t.dataset.a); });
+    app.addEventListener('click', e => { const t = e.target.closest('[data-a]'); if (!t) return; if (t.dataset.a === 'tvphoneok') { S.tvPhoneOk = true; render(); return; } if (t.dataset.a === 'tvfs') { if (document.fullscreenElement) document.exitFullscreen(); else document.documentElement.requestFullscreen().catch(() => {}); return; } if (t.dataset.a === 'tvhost') tvHost(t.dataset.v); else if (t.dataset.a === 'tvpick') { S.tvHold = Date.now(); S.tvPick = +t.dataset.v; render(); } else if (t.dataset.a === 'tvcodeopen') { S.tvCodeOpen = true; render(); const i = $('#tvin'); if (i) i.focus(); } else if (t.dataset.a === 'tvcodeclose') { S.tvCodeOpen = false; S.tvMsg = ''; render(); } else if (t.dataset.a === 'tvother') { S.tvEnd = false; S.tvSwitch = false; if (tvOff) { tvOff(); tvOff = null; } roomData = null; tvCode = ''; S.tvMsg = ''; S.tvPick = 0; S.screen = 'tventer'; syncPresent(); render(); try { history.replaceState(null, '', location.pathname + '?board'); } catch (e) {} } else tvAction(t.dataset.a); });
     app.addEventListener('submit', e => { e.preventDefault(); const c = ($('#tvin').value || '').toUpperCase().replace(/[^A-Z]/g, ''); if (c.length === 4) tvWatch(c); });
     addEventListener('keydown', e => { if (S.screen !== 'tventer' || (document.activeElement && document.activeElement.id === 'tvin')) return;
       if (['ArrowDown', 'ArrowRight', 'ArrowUp', 'ArrowLeft'].includes(e.key)) { e.preventDefault(); S.tvPick = Math.max(0, Math.min(CASES.length - 1, (S.tvPick || 0) + (e.key === 'ArrowDown' || e.key === 'ArrowRight' ? 1 : -1))); render(); }
@@ -1621,6 +1675,7 @@ async function boot() {
   try { S.name = localStorage.rtName || ''; if (localStorage.rtColor) PLAYERS[0].c = localStorage.rtColor; } catch (e) {}
   setInterval(tick, 1000);
   const jq = (TVQ.get('join') || '').toUpperCase().replace(/[^A-Z]/g, '').slice(0, 4);
+  if (TVQ.has('host')) { const hc = CASES.find(c => c.id === TVQ.get('host') && !c.soon); if (hc) { try { history.replaceState(null, '', location.pathname); } catch (e) {} S.case = hc.id; S.hosting = true; S.screen = 'join'; S.joinErr = false; render(); setTimeout(() => { const f = document.getElementById('jn'); if (f) f.focus(); }, 80); return; } }
   if (!jq && TVQ.has('join')) { try { history.replaceState(null, '', location.pathname); } catch (e) {} S.hosting = false; S.screen = 'join'; S.joinErr = false; render(); setTimeout(() => { const f = document.getElementById('jc'); if (f) f.focus(); }, 80); return; }
   if (jq.length === 4) { try { history.replaceState(null, '', location.pathname); localStorage.removeItem('rtRoom'); } catch (e) {} S.code = jq; S.hosting = false; S.screen = 'join'; render(); setTimeout(() => { const n = document.getElementById('jn'); if (n) n.focus(); }, 80); return; }
   render();
