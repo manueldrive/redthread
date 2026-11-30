@@ -1,6 +1,12 @@
 /* Red Thread case catalogue: shared by the game, the TV and the website. One entry per case package. */
 window.RT_CASES = [
   {id:'speckled', no:'0221', n:'The Speckled Band', where:'SURREY · 1883', meta:'2–6 detectives · 30 min · Medium', img:'cover-stoke-moran', line:'A locked room. A dying word. A whistle in the night.',
+   /* the TV's briefing page: a front page from the week of the death */
+   paper:{name:'The Surrey Herald', place:'Leatherhead', date:'Friday, 13 April 1883', price:'One Penny', head:'Death at Stoke Moran',
+     deck:'Young lady dies in a locked bedroom. \u201cThe speckled band,\u201d her last words.', cap:'Stoke Moran Manor, home of Dr. Grimesby Roylott.',
+     body:['Miss Julia Stoner, aged thirty, died in the small hours of Wednesday at the house of her stepfather. Her door was locked from within and her shutters barred.',
+       'The coroner found no mark of violence. Her sister, Miss Helen Stoner, speaks of a low whistle heard in the night.',
+       'The inquest returned an open verdict. The police have named no suspect.']},
    overview:{facts:['1 victim', '4 suspects', '14 clues', '3 rounds'], faces:['suspect-roylott', 'suspect-helen', 'suspect-croft', 'suspect-price']},
    /* the TV slide for this case: everything it shows comes from the case's own files. Never the killer. */
    slide:{victim:['victim-julia', 'Julia Stoner', 'Died at Stoke Moran'],

@@ -10,7 +10,7 @@
 <link rel="icon" href="favicon-32.png" sizes="32x32" type="image/png">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
 <meta name="theme-color" content="#0b0b0d">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;0,900;1,400;1,700;1,900&family=IBM+Plex+Mono:wght@400;600&family=Inter:wght@500;700;800&family=Special+Elite&family=Cormorant+Garamond:ital,wght@0,500;0,700;1,500&family=UnifrakturMaguntia&family=Homemade+Apple&family=Mrs+Saint+Delafield&family=Cinzel:wght@600;800&family=Old+Standard+TT:ital@0;1&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;0,900;1,400;1,700;1,900&family=IBM+Plex+Mono:wght@400;600&family=Inter:wght@500;700;800&family=Special+Elite&family=Cormorant+Garamond:ital,wght@0,500;0,700;1,500&family=UnifrakturMaguntia&family=Homemade+Apple&family=Mrs+Saint+Delafield&family=Cinzel:wght@600;800&family=Old+Standard+TT:ital,wght@0,400;0,700;1,400&display=swap">
 <style>
 /* VOICE: a noir party game, tense but playful
    IDEA: a case file passed around a table; the murder board is the shared heart
@@ -733,6 +733,37 @@ body.tvmode #present .pbtn{display:none}
 .rail .rclock b.low{color:#FF3B4E}
 .rail .rclock span{font:italic 400 clamp(12px,.85vw,16px)/1.3 'Playfair Display',serif;color:#d8c3a5}
 .rail .rclock .chip{margin-top:.6vh}
+
+/* TV before the clock: title card (lobby) and front page (briefing) */
+.tvc.tvpre{grid-template-columns:1fr 22.5%;padding:0 2.6vw 0 0;gap:2.6vw;background:#0b0907}
+.tvpre .tvcside{padding:3.7vh 0}
+.tvcard,.tvnews{position:relative;overflow:hidden;min-height:0}
+.tvcbg{position:absolute;inset:0;background:center 35%/cover;filter:grayscale(1) contrast(1.05) brightness(.8)}
+.tvcsh{position:absolute;inset:0;background:linear-gradient(90deg,rgba(11,9,7,.95) 0,rgba(11,9,7,.75) 40%,rgba(11,9,7,.2) 75%,rgba(11,9,7,.9) 100%),linear-gradient(0deg,rgba(11,9,7,.95),transparent 45%)}
+.tvct{position:absolute;left:4.7vw;top:18.5vh;width:40vw}
+.tvct .k{font:600 .9vw Cinzel,serif;letter-spacing:.4em;color:#ff6b7a}
+.tvct h1{margin:2vh 0 0;font:900 5.6vw/.98 'Playfair Display',serif;color:#F2EEE6}
+.tvct p{margin:2.4vh 0 0;font:italic 400 1.8vw/1.35 'Playfair Display',serif;color:#e4dccf;max-width:32vw}
+.tvct .m{margin-top:2.8vh;font:600 .8vw Cinzel,serif;letter-spacing:.28em;color:#a08c72}
+.tvcsus{position:absolute;left:4.7vw;bottom:14vh;display:flex;gap:1.15vw;align-items:flex-end}
+.tvcsus div{width:6.25vw;text-align:center;font:600 .62vw Cinzel,serif;letter-spacing:.18em;color:#d8c3a5}
+.tvcsus img{width:6.25vw;height:7.8vw;object-fit:cover;object-position:50% 20%;filter:grayscale(1);border:1px solid #3a2a1c;display:block;margin-bottom:1vh}
+.tvcsus .lbl{width:auto;text-align:left;font-size:.68vw;letter-spacing:.3em;color:#a08c72;align-self:center;margin-right:.4vw}
+.tvcstat{position:absolute;left:3.1vw;bottom:7.4vh;display:flex;align-items:center;gap:.75vw;font:600 .78vw Cinzel,serif;letter-spacing:.32em;color:#d8c3a5}
+.tvcstat i{width:.52vw;height:.52vw;border-radius:50%;background:#7CE38B;box-shadow:0 0 .6vw #7CE38B}
+.tvnews{background:radial-gradient(ellipse at 40% 40%,#2a1c12,#0b0907 75%)}
+.tvnews .np{position:absolute;left:5.7vw;top:5.5vh;right:5.2vw;bottom:12.5vh;background:#e9e2d2;color:#1b1814;box-shadow:0 4vh 7vh rgba(0,0,0,.75);transform:rotate(-1.4deg);padding:3.1vh 2.4vw;box-sizing:border-box;overflow:hidden;
+ background-image:radial-gradient(ellipse at 30% 20%,rgba(255,255,255,.35),transparent 60%),radial-gradient(ellipse at 80% 90%,rgba(120,90,50,.18),transparent 55%)}
+.tvnews .mast{text-align:center;border-bottom:3px double #1b1814;padding-bottom:1vh}
+.tvnews .mast b{display:block;font:700 3.65vw/1 'Old Standard TT',serif;letter-spacing:.04em}
+.tvnews .mast small{display:flex;justify-content:space-between;font:400 .83vw 'Old Standard TT',serif;letter-spacing:.12em;margin-top:1vh;text-transform:uppercase}
+.tvnews h1{margin:2vh 0 .6vh;font:700 3.95vw/1 'Old Standard TT',serif;text-align:center;text-transform:uppercase;color:#1b1814}
+.tvnews h2{margin:0 0 1.7vh;font:italic 400 1.56vw 'Old Standard TT',serif;text-align:center}
+.tvnews .cols{display:grid;grid-template-columns:1.25fr 1fr;gap:1.8vw;border-top:1px solid #1b1814;padding-top:1.7vh}
+.tvnews figure{margin:0}.tvnews figure img{width:100%;height:35vh;object-fit:cover;filter:grayscale(1) contrast(1.1) sepia(.15);display:block}
+.tvnews figcaption{font:italic 400 .83vw 'Old Standard TT',serif;margin-top:.6vh}
+.tvnews p{margin:0 0 1.3vh;font:400 1.1vw/1.45 'Old Standard TT',serif;text-align:justify;hyphens:auto}
+.tvnews p:first-child::first-letter{float:left;font:700 3.3vw/.8 'Old Standard TT',serif;padding:.6vh .4vw 0 0}
 .minicode{display:flex;gap:12px;align-items:center;padding:1.4vh .8vw}
 .minicode .rc{font:900 clamp(30px,2.6vw,52px)/1 'Playfair Display',serif;letter-spacing:.14em}
 .minicode .mq{width:clamp(72px,5.4vw,108px);flex:none;line-height:0;background:#fff;padding:5px}.minicode .mq svg{width:100%;height:auto;display:block}
@@ -1345,9 +1376,16 @@ function tvboard() {
     const ready = PLAYERS.length >= 2;
     const btn = !tvRoom ? '' : ph === 'brief' ? '<button class="cbtn bigbtn" data-a="tvbegin">START THE CLOCK</button>' : ready ? '<button class="cbtn bigbtn" data-a="tvstart">PLAY THIS CASE</button>' : '<button class="cbtn bigbtn" disabled>WAITING FOR DETECTIVES</button>';
     const label = ph === 'brief' ? `READING THE BRIEFING · ${esc(P_(S.host).n).toUpperCase()} STARTS THE CLOCK` : !ready ? 'WAITING FOR DETECTIVES' : `${esc(P_(S.host).n).toUpperCase()} CAN START FROM THEIR PHONE`;
-    const tags = PLAYERS.map((p, i) => `<div style="transform:rotate(${[-4, 3, -2, 2, -3, 4][i % 6]}deg)"><span class="tack" style="background:${p.c}"></span>${esc(p.n)}</div>`).join('');
-    return `<section class="tvc"><div class="tvframe"><div class="cork"><div class="clogo">${logo()}</div><div class="clabel"><span>${label}</span></div>
-      <div class="tags">${tags}</div><div class="casepin"><span class="tack" style="background:#FF3B4E;width:20px;height:20px;margin-left:-10px;top:-10px"></span><img src="${IMG(c.img)}" alt=""><small>CASE ${c.no} · ${c.where}</small><b>${c.n}</b><p>${c.line || ''}</p></div></div></div>
+    /* lobby: the case's title card over its cover; briefing: the newspaper front page, if the case has one */
+    const np = c.paper, cast = SUS.slice(0, 4);
+    const titleCard = `<div class="tvcard"><div class="tvcbg" style="background-image:url(${IMG(c.img)})"></div><div class="tvcsh"></div>
+        <div class="tvct"><div class="k">CASE ${c.no} · ${c.where}</div><h1>${c.n}</h1><p>${c.line || ''}</p><div class="m">${(c.meta || '').toUpperCase()}</div></div>
+        <div class="tvcsus"><div class="lbl">THE<br>SUSPECTS</div>${cast.map(x => `<div><img src="${IMG(x.img)}" alt="">${esc((x.s || x.n).toUpperCase())}</div>`).join('')}</div>
+        <div class="tvcstat"><i></i>${label}</div></div>`;
+    const paper = np && `<div class="tvnews"><div class="np"><div class="mast"><b>${np.name}</b><small><span>${np.place}</span><span>${np.date}</span><span>${np.price}</span></small></div>
+        <h1>${np.head}</h1><h2>${np.deck}</h2><div class="cols"><figure><img src="${IMG(c.img)}" alt=""><figcaption>${np.cap}</figcaption></figure><div>${np.body.map(t => `<p>${t}</p>`).join('')}</div></div></div>
+        <div class="tvcstat"><i></i>${label}</div></div>`;
+    return `<section class="tvc tvpre">${ph === 'brief' && paper ? paper : titleCard}
       <aside class="tvcside"><div class="lined wanted"><span class="tack" style="position:absolute;left:50%;top:-9px;margin-left:-9px;width:18px;height:18px;border-radius:50%;background:#FF3B4E;box-shadow:0 0 0 2px #141414"></span><div class="kick" style="color:#8a1c26">DETECTIVES WANTED</div>${svg ? `<div class="qrw">${svg}</div>` : ''}<div class="rc">${esc(tvCode)}</div><em>${esc(JOIN_URL)}</em></div>
         <div class="kick" style="margin:3.4vh 0 0">SIGNED IN · ${PLAYERS.length} / 6</div>${tvSeats(6)}${btn}<button class="tvlink" data-a="tvother">Back to the cases</button></aside></section>`;
   }
