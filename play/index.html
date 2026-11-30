@@ -788,6 +788,8 @@ body.tvmode #present .pbtn{display:none}
 .phs i{width:11px;height:11px;border-radius:50%;flex:none}
 .phs small{margin-left:auto;font:600 10px Cinzel,serif;letter-spacing:.25em;color:#a08c72}
 .phs.o{font-weight:400;font-style:italic;color:#6e6a63}.phs.o i{border:1px solid #6e6a63}
+.phshare{position:relative;z-index:1;display:flex;align-items:center;justify-content:center;gap:10px;margin:18px 22px 0;padding:13px;border:1px solid #4a3d30;background:rgba(242,238,230,.04);color:#F2EEE6;font:700 12px Cinzel,serif;letter-spacing:.22em;text-transform:uppercase;cursor:pointer}
+.phshare svg{width:18px;height:18px;stroke:#F2EEE6;fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
 .phaside{margin:14px 22px 0;font:400 14px/1.45 'Playfair Display',serif;color:#a9a39a}.phaside b{color:#F2EEE6}
 .phaside.ok{color:#7CE38B}
 .phstat{display:flex;align-items:center;gap:10px;margin:0 22px 14px;font:600 10px Cinzel,serif;letter-spacing:.28em;color:#d8c3a5}
@@ -961,6 +963,7 @@ function lobby() {
   const status = !ok ? 'WAITING FOR A DETECTIVE' : 'READY WHEN YOU ARE';
   return `<section class="scr phlob">${tvRoom ? coverHead("YOU'RE THE HOST", 'The board is on the TV.<br>You run the game from here.') : coverHead(`CASE ${c.no} · ${c.where}`)}
     ${tvRoom ? '' : `<div class="phnote"><div class="k">DETECTIVES WANTED</div><b>${esc(S.code)}</b><small>${esc(SITE)} · Join with a code</small></div>`}
+    <button class="phshare" data-a="sharecode"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12M7 8l5-5 5 5"/><path d="M5 13v6a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-6"/></svg>${tvRoom ? 'Invite friends' : 'Text the code to friends'}</button>
     ${phSeats('me')}
     ${tvRoom ? '' : tv ? `<p class="phaside ok">TV connected. The board is on the TV.</p>` : `<p class="phaside">Found a TV after all? Open <b>${esc(TV_URL)}</b> on it and enter <b>${esc(S.code)}</b>.</p>`}
     <div class="grow"></div>
@@ -1833,6 +1836,13 @@ app.addEventListener('click', async e => {
   }
   else if (a === 'tipgo') { S.tip = +v; startTips(); S.tip = +v; render(); }
   else if (a === 'tipnext') { const n = (S.tip + 1) % TIPS.length; startTips(); S.tip = n; render(); }
+  else if (a === 'sharecode') {
+    const c = CASES.find(x => x.id === S.case) || CASES[0], link = location.protocol + '//' + SITE + '/?join=' + S.code;
+    const text = `Join my Red Thread game: ${c.n}. Room code ${S.code}.`;
+    if (navigator.share) { try { await navigator.share({title:'Red Thread', text, url:link}); } catch (e) {} }
+    else if (/iPhone|iPad|Android/i.test(navigator.userAgent)) location.href = `sms:?&body=${encodeURIComponent(text + ' ' + link)}`;
+    else { try { await navigator.clipboard.writeText(text + ' ' + link); toastMsg('Invite copied. Paste it to your friends.'); } catch (e) { toastMsg(link); } }
+  }
   else if (a === 'mode') { if (S.host === 'me') netUpdate('meta', {mode:v}); }
   else if (a === 'start') { if (S.host === 'me' && S.joined.length >= 2) netUpdate('meta', {phase:'brief'}); }
   else if (a === 'begin') {
