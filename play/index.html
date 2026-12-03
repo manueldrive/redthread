@@ -798,6 +798,7 @@ body.tvmode #present .pbtn{display:none}
 .phct h1{font-size:clamp(30px,9vw,40px)}
 .ov.still,.ov.still *{animation:none!important}
 .ovgo{margin-top:10px;padding:12px 18px;border:1px solid #F2EEE6;background:none;color:#F2EEE6;font:700 12px Cinzel,serif;letter-spacing:.2em;text-transform:uppercase;cursor:pointer}
+.tvadd{background:none;border:0;padding:0;color:#d8c3a5;font:inherit;text-decoration:underline;text-underline-offset:3px;cursor:pointer}
 .phaside{margin:14px 22px 0;font:400 14px/1.45 'Playfair Display',serif;color:#a9a39a}.phaside b{color:#F2EEE6}
 .phaside.ok{color:#7CE38B}
 .phstat{display:flex;align-items:center;gap:10px;margin:0 22px 14px;font:600 10px Cinzel,serif;letter-spacing:.28em;color:#d8c3a5}
@@ -1072,7 +1073,7 @@ function fitBoardDocs() { document.querySelectorAll('.bc.docm .dwrap').forEach(w
 function board() {
   return `<div class="board" id="board"><svg viewBox="0 0 100 100" preserveAspectRatio="none" id="strs"></svg>${S.pins.map(card).join('')}</div>
     <div class="btools"><button class="chip" data-a="tie" aria-pressed="${S.tie}">${S.tie ? (S.sel ? 'Tap the second card' : 'Tap the first card') : 'Tie a thread'}</button><button class="chip" data-a="note">Add a note</button>${hasTV() ? '<button class="chip" data-a="tvview" title="Preview the TV">TV</button>' : '<button class="chip" data-a="undo" title="Undo my last string">Undo</button>'}</div>
-    <p class="mono" style="margin:0;font-size:11px;color:var(--mute)">${S.pins.length < 2 ? 'Pin files, evidence and suspects to see them here' : `${S.strings.length} thread${S.strings.length === 1 ? '' : 's'} · drag cards to arrange`} · ${hasTV() ? 'mirrored on the TV' : 'synced to every phone'}</p>`;
+    <p class="mono" style="margin:0;font-size:11px;color:var(--mute)">${S.pins.length < 2 ? 'Pin files, evidence and suspects to see them here' : `${S.strings.length} thread${S.strings.length === 1 ? '' : 's'} · drag cards to arrange`} · ${hasTV() ? 'mirrored on the TV' : 'synced to every phone · <button class="tvadd" data-a="tvadd">+ Add a TV</button>'}</p>`;
 }
 /* threads hang like real string: longer ones sag more, the low end pulls the curve toward it,
    and when a card moves (or a thread is first tied) the thread swings and settles on a spring */
@@ -1198,6 +1199,7 @@ function hostMenu() {
   S.sheet = `<div class="kick" style="color:var(--red)">HOST</div><h2 style="font:900 28px/1.1 'Playfair Display';margin:0;color:#F2EEE6">${inGame ? 'End this case?' : 'Close the room?'}</h2>
     <p style="margin:0;font:400 15px/1.45 'Playfair Display';color:#BDB8AE">${inGame ? 'Everyone stops where they are. The lobby keeps your detectives, so you can open a new case.' : 'Every detective is sent back to the start.'}</p>
     ${inGame ? '<button class="cbtn" data-a="hend">BACK TO THE LOBBY</button>' : ''}
+    ${hasTV() ? '' : '<button class="chip" data-a="tvadd">+ Put the board on a TV</button>'}
     <button class="cbtn" data-a="hclose" style="border:1.5px solid #F2EEE6;background:transparent;color:#F2EEE6">CLOSE THE ROOM</button>
     <button class="chip" data-a="close">Keep playing</button>`;
   render();
@@ -1850,6 +1852,11 @@ app.addEventListener('click', async e => {
   }
   else if (a === 'tipgo') { S.tip = +v; startTips(); S.tip = +v; render(); }
   else if (a === 'tipnext') { const n = (S.tip + 1) % TIPS.length; startTips(); S.tip = n; render(); }
+  else if (a === 'tvadd') { S.sheet = `<div class="kick" style="color:var(--red)">ADD A TV</div><h2 style="font:900 28px/1.1 'Playfair Display';margin:0;color:#F2EEE6">Put the board on the big screen</h2>
+      <p style="margin:0;font:400 15px/1.5 'Playfair Display';color:#BDB8AE">On a TV or laptop, open <b style="color:#F2EEE6">${esc(TV_URL)}</b>, tap <b style="color:#F2EEE6">Already playing? Enter a room code</b> and type:</p>
+      <div class="phnote" style="margin:6px 0"><div class="k">ROOM CODE</div><b>${esc(S.code)}</b></div>
+      <p style="margin:0;font:400 14px/1.5 'Playfair Display';color:#8f887d">The board picks up right where you are, pins, threads and clock. Phones keep the files and evidence.</p>
+      <button class="chip" data-a="close">Done</button>`; render(); }
   else if (a === 'tvhelp') { S.tvHelp = true; render(); }
   else if (a === 'sharecode') {
     const c = CASES.find(x => x.id === S.case) || CASES[0], link = location.protocol + '//' + SITE + '/?join=' + S.code;
